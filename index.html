@@ -81,14 +81,15 @@ header .nav button.sw[aria-checked=true]::after{transform:translateX(16px)}
 body:has(.dot:hover) #bio,body:has(.dot:focus-visible) #bio,body.bio #bio{opacity:1}
 .bar .cw{position:relative;flex:none;pointer-events:auto;background:var(--bg);border-radius:999px;padding:4px}
 .bar .cta{background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 11px;white-space:nowrap}
-.menu{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:max-content;visibility:hidden;pointer-events:none}
+.menu{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;align-items:stretch;gap:6px;width:max-content;visibility:hidden;pointer-events:none}
 .menu.open{visibility:visible;pointer-events:auto}
 .menu a{display:inline-flex;align-items:baseline;gap:8px;background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;white-space:nowrap;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,background .15s,color .15s}
 .menu.open a{opacity:1;transform:none}
 .menu.open a:nth-child(2){transition-delay:.04s}.menu.open a:nth-child(1){transition-delay:.08s}
 .menu a:hover,.menu a:focus-visible{background:var(--ink);color:var(--bg)}
 .menu a span{display:inline-flex;align-items:baseline;gap:8px}
-.menu small{color:var(--mute);font-size:12px;font-weight:400}
+.menu small{display:none}
+.menu a{justify-content:center}
 .menu a:hover small{color:inherit;opacity:.7}
 .menu a[aria-disabled=true]{cursor:default}
 .tags{position:absolute;z-index:3;top:8px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity .2s;font-style:normal}
