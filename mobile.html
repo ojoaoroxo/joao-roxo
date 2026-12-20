@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(!/[?&]stay/.test(location.search)&&matchMedia('(min-width: 701px)').matches)location.replace('./'+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Roxo</title>
+<meta name="description" content="João Roxo — designer, curator and creative director based in Maputo, Mozambique.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jr-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root[data-theme=dark]{--bg:#0b0b0b;--ink:#efefef;--mute:#8c8c8c;--line:#2b2b2b;--soft:#1a1a1a;--soft2:#141414;--hl:#5c4a00;color-scheme:dark}
+:root{--soft:#f1f1f1;--soft2:#fafafa;--hl:#fff1a8;--bg:#fff;--ink:#0d0d0d;--mute:#8a8a8a;--line:#e6e6e6;--gap:6px;--r:6px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow:hidden;height:100vh;height:100dvh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* header */
+header{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px;pointer-events:none}
+header>*{pointer-events:auto;background:var(--bg);border-radius:999px;padding:7px 14px;font-weight:500;font-size:14px;letter-spacing:-.01em}
+header .nav{display:flex;gap:4px;padding:4px}
+header .nav button{padding:4px 11px;border-radius:999px}
+header .nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+header .nav button.sw{position:relative;width:42px;height:26px;padding:0;margin-left:4px;border-radius:999px;background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--line)}
+header .nav button.sw::after{content:'';position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .25s cubic-bezier(.3,.7,.2,1)}
+header .nav button.sw[aria-checked=true]::after{transform:translateX(16px)}
+
+/* mosaic */
+#mosaic{position:fixed;inset:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);padding:0 var(--gap);overflow:hidden}
+.col{position:relative;overflow:hidden;touch-action:none;overscroll-behavior:contain}
+.track{display:flex;flex-direction:column;gap:var(--gap);will-change:transform}
+.tile .cyc{position:absolute;inset:0;opacity:0;z-index:1}
+.tile span{z-index:2}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(calc(-50% - var(--gap)/2))}}
+.tile{display:block;position:relative;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.tile img.ok{opacity:1}
+.tile span{position:absolute;z-index:2;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font-size:clamp(18px,1.9vw,30px);line-height:1.04;font-weight:700;letter-spacing:-.03em;color:#fff;background:rgba(0,0,0,.4);text-shadow:0 1px 14px rgba(0,0,0,.3);opacity:0;transition:opacity .25s}
+.tile .cnt{position:absolute;z-index:3;left:8px;bottom:8px;font-style:normal;font-size:12px;font-weight:500;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tile:hover span{opacity:1}
+#intro{position:fixed;inset:0;z-index:19;background:var(--bg);cursor:pointer;transition:opacity .8s ease}
+#intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+#intro img.on{opacity:1}
+#intro .vp{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;max-width:calc(100vw - 280px);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 4px 4px 14px;font-weight:500;font-size:15px;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;opacity:0;transition:opacity .4s}
+#intro .vp.on{opacity:1}
+#intro .vp span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#intro .vp b{flex:none;font-weight:500;background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 11px}
+@media (max-width:600px){#intro .vp{bottom:62px;max-width:calc(100vw - 20px)}}
+#intro.out{opacity:0;pointer-events:none}
+.bar{position:fixed;z-index:22;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;pointer-events:none;font-weight:500;letter-spacing:-.01em;font-size:14px}
+.bar p{margin:0;min-width:0;background:var(--bg);border-radius:999px;padding:7px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .5s ease}
+.bar p{transform:translateX(-10px);transition:opacity .5s ease,transform .5s ease}
+.bar:has(.dot:hover) p,.bar:has(.dot:focus-visible) p,body.bio .bar p{opacity:1;transform:none;transition-duration:.25s}
+.bar .lw{display:flex;align-items:center;gap:8px;min-width:0}
+.bar .dot{pointer-events:auto;flex:none;position:relative;width:36px;height:36px;border-radius:50%;background:var(--bg)}
+.bar .dot::after{content:'';position:absolute;inset:13px;border-radius:50%;background:var(--ink);transition:transform .3s}
+.bar .dot:hover::after,body.bio .bar .dot::after{transform:scale(1.5)}
+#bio{position:fixed;inset:0;z-index:21;display:grid;place-items:center;padding:90px 6vw 100px;opacity:0;pointer-events:none;transition:opacity .45s ease}
+#bio p{margin:0;max-width:1180px;font-size:clamp(16px,min(3vw,4.2vh),50px);line-height:1.12;letter-spacing:-.025em;font-weight:500;text-align:center;text-wrap:balance;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.28),0 2px 16px rgba(0,0,0,.22)}
+body:has(.dot:hover) #bio,body:has(.dot:focus-visible) #bio,body.bio #bio{opacity:1}
+.bar .cw{position:relative;flex:none;pointer-events:auto;background:var(--bg);border-radius:999px;padding:4px}
+.bar .cta{background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.menu{position:absolute;right:0;bottom:calc(100% + 10px);background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:6px;display:none;gap:2px;width:max-content;min-width:270px}
+.menu.open{display:grid}
+.menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;cursor:pointer}
+.menu a:hover,.menu a:focus-visible{background:var(--soft)}
+.menu a span{display:grid;line-height:1.3}
+.menu small{color:var(--mute);font-size:12px;font-weight:400}
+.menu i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:13px;flex:none}
+.menu a[aria-disabled=true]{cursor:default}
+.menu a[aria-disabled=true] i{background:var(--line)}
+.tags{position:absolute;z-index:3;top:8px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity .2s;font-style:normal}
+.tile:hover .tags{opacity:1}
+.tags b,.roles button[data-r]{text-transform:capitalize}
+.tags b{display:inline-flex;align-items:center;background:var(--bg);color:var(--ink);font-size:11px;font-weight:500;padding:3px 9px 3px 7px;border-radius:999px;line-height:1.3}
+.tags b::before,.roles button[data-r]::before{content:'';width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--dot);display:inline-block}
+[data-r=artist]{--dot:#ff4a1c}[data-r=curator]{--dot:#2b62ff}[data-r=designer]{--dot:#14b86a}[data-r=All]::before{display:none!important}
+.tags.in{position:static;opacity:1;display:inline-flex;vertical-align:2px;margin-left:6px}
+.tags.in b{background:var(--soft)}
+.ctg{margin-top:6px}.ctg .tags.in{margin-left:0}
+.roles button small{color:var(--mute);margin-left:4px;font-size:12px}
+.roles button[aria-pressed=true] small{color:inherit;opacity:.7}
+#loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+
+/* panels (index + project) */
+.panel{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+.panel.open{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:68px 14px 120px}
+
+/* index */
+.idx-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.idx-head h1{font-size:34px;line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:0}
+.search{flex:1 1 280px;max-width:420px;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--soft2);outline:none}
+.search input:focus{border-color:var(--ink);background:var(--bg)}
+.count{color:var(--mute);font-size:13px;margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.filters button{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;min-height:32px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rows{border-top:2px solid var(--ink)}
+.panel{overflow-x:hidden}
+.band{margin:0 calc(50% - 50vw) 14px;overflow:hidden;border-top:2px solid var(--ink);padding:12px 0 4px;touch-action:pan-y;cursor:ew-resize}
+.rolebar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.band-track{display:flex;width:max-content;will-change:transform}
+.band-set{display:flex;gap:6px;padding-right:6px;align-items:center}
+.band button,.rolebar button{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;min-height:34px;white-space:nowrap;display:inline-flex;align-items:center;cursor:pointer}
+.band button:hover,.rolebar button:hover{border-color:var(--ink)}
+.band button[aria-pressed=true],.rolebar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rolebar button[data-r]{text-transform:capitalize}
+.rolebar button[data-r]::before{content:'';width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--dot);display:inline-block}
+.band small,.rolebar small{color:var(--mute);margin-left:5px;font-size:12px}
+.band [aria-pressed=true] small,.rolebar [aria-pressed=true] small{color:inherit;opacity:.7}
+.band .sep{width:2px;height:22px;background:var(--ink);margin:0 10px;flex:none}
+.ed{width:36px;height:36px;border:2px solid var(--ink);border-radius:999px;font-size:15px;display:grid;place-items:center;justify-self:end}
+.ed:hover,.ed:focus-visible{background:var(--ink);color:var(--bg)}
+.p-ed{margin-top:14px;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:500;font-size:14px;min-height:40px}
+.p-ed:hover,.p-ed:focus-visible{background:var(--ink);color:var(--bg)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.sheet{background:var(--bg);border:2px solid var(--ink);border-radius:12px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px;display:grid;gap:14px}
+.sheet label{display:grid;gap:6px;font-size:13px;font-weight:500}
+.sheet input:not([type=checkbox]),.sheet textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);width:100%;background:var(--soft2);outline:none}
+.sheet input:focus,.sheet textarea:focus{border-color:var(--ink);background:var(--bg)}
+.sheet textarea{resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+.sheet fieldset{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}
+.sheet legend{font-size:13px;font-weight:500;margin-bottom:6px;padding:0}
+.sheet .ck{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:400;font-size:14px}
+.sheet .ck:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.sheet .ck input{margin:0;accent-color:var(--ink)}
+.sh-head{display:flex;justify-content:space-between;align-items:center}
+.sh-head h2{margin:0;font-size:24px;font-weight:500;letter-spacing:-.02em}
+.sh-head .x{width:40px;height:40px;font-size:24px}
+.sh-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sh-foot span{flex:1}
+.ghost,.solid{padding:10px 18px;border-radius:999px;font-weight:500;min-height:44px}
+.ghost{border:1px solid var(--line)}
+.solid{background:var(--ink);color:var(--bg)}
+.note{margin:0;color:var(--mute);font-size:12px}
+.view{display:flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px;flex:none}
+.view button{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;min-height:32px}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.idx-tools{display:flex;gap:12px;align-items:center;flex:1 1 380px;justify-content:flex-end}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 16px;border-top:2px solid var(--ink);padding-top:20px}
+.card{cursor:pointer}
+.card .ci{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.card .ci img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .ci img{transform:scale(1.04)}
+.card .ct{font-weight:500;font-size:16px;line-height:1.25;margin-top:12px;padding-top:10px;border-top:2px solid var(--ink)}
+.card .cm{color:var(--mute);font-size:13px;margin-top:3px;display:flex;justify-content:space-between;gap:8px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto 40px;gap:16px;align-items:center;padding:12px 0;border-bottom:2px solid var(--ink);cursor:pointer}
+.row:hover{background:var(--soft2)}
+.row .th{width:100%;aspect-ratio:1;border-radius:4px;object-fit:cover;background:var(--soft)}
+.row .t{font-weight:500;font-size:16px;line-height:1.25}
+.row .d{color:var(--mute);font-size:13px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.row .c,.row .y,.row .n{color:var(--mute);font-size:13px}
+.row .y{text-align:right}
+mark{background:var(--hl);color:inherit;border-radius:2px}
+.empty{padding:40px 0;color:var(--mute)}
+#peek{position:fixed;z-index:30;width:220px;border-radius:var(--r);pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+
+/* project */
+.p-top{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 48px;margin-bottom:28px}
+.p-top h1{font-size:34px;line-height:1.04;letter-spacing:-.035em;font-weight:500;margin:0 0 10px}
+.p-meta{color:var(--mute);font-size:14px}
+.p-text{font-size:16px;line-height:1.55;max-width:62ch}
+.p-text p{margin:0 0 .9em}
+.p-imgs{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:var(--gap)}
+.p-imgs img{width:100%;display:block;border-radius:var(--r);background:var(--soft)}
+.p-imgs .wide{grid-column:1/-1}
+.vids{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vids a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px}
+.p-nav{display:flex;justify-content:space-between;gap:12px;margin:36px 0 10px;font-weight:500}
+.p-nav button{padding:10px 0;min-height:44px}
+.close{position:fixed;z-index:25;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:22px;line-height:44px;text-align:center;display:none}
+.close.on{display:block}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" id="home">João Roxo</a>
+  <nav class="nav">
+    <button id="nWork" aria-current="true">Work</button>
+    <button id="nIndex" aria-current="false">Index</button><button id="nTheme" class="sw" role="switch" aria-checked="true" aria-label="Dark mode"></button>
+  </nav>
+</header>
+
+<div id="loading">Loading work…</div>
+<div id="intro" aria-hidden="true"></div>
+<main id="mosaic" aria-label="Work mosaic"></main>
+
+<section class="panel" id="index" aria-label="Index">
+  <div class="wrap">
+    <div class="idx-head">
+      <h1>Index</h1>
+      <div class="idx-tools"><label class="search"><input id="q" type="search" placeholder="Search projects, clients, years…" autocomplete="off" aria-label="Search the index"></label><div class="view" id="view" role="group" aria-label="View"><button data-v="list" aria-pressed="true">List</button><button data-v="cards" aria-pressed="false">Cards</button></div></div>
+    </div>
+    <div class="rolebar" id="roles"></div><div class="band" id="band"><div class="band-track" id="bandTrack"></div></div>
+    <div class="count" id="count"></div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<section class="panel" id="project" aria-label="Project"><div class="wrap" id="pbody"></div></section>
+<button class="close" id="close" aria-label="Close">×</button>
+<div class="modal" id="edit" role="dialog" aria-modal="true" aria-labelledby="edTitle"><form class="sheet" id="edForm">
+<div class="sh-head"><h2 id="edTitle">Edit project</h2><button type="button" class="x" id="edX" aria-label="Close">×</button></div>
+<label>Title<input id="edT" autocomplete="off"></label>
+<div class="two"><label>Year<input id="edY" inputmode="numeric" autocomplete="off"></label><label>Category<input id="edC" list="edCats" autocomplete="off"></label></div><datalist id="edCats"></datalist>
+<fieldset><legend>Role</legend><label class="ck"><input type="checkbox" value="artist">Artist</label><label class="ck"><input type="checkbox" value="curator">Curator</label><label class="ck"><input type="checkbox" value="designer">Designer</label></fieldset>
+<label>Description<textarea id="edD" rows="6"></textarea></label>
+<div class="sh-foot"><button type="button" class="ghost" id="edReset">Undo my edits</button><span></span><button type="button" class="ghost" id="edCancel">Cancel</button><button type="submit" class="solid">Save</button></div>
+<p class="note">Saved in this browser for now. Your edits get built into the site files when we publish.</p>
+</form></div>
+<div id="bio" role="tooltip"><p>Designer and visual strategist, João is co-founder and creative director of Anima Creative Studio, the first Mozambican collective focused on communication for the arts, culture and social development at large. A graduate of the University of Aveiro, he recently completed his master’s in the Design department of the Sandberg Instituut in Amsterdam. His graduation project, The Hands That Feeds You, reflects on certain global dynamics of dependency, with a particular focus on the North–South axis. His work seeks to explore new, sustainable educational models in and around design practice, grounded in creative self-sufficiency. He currently lives and works in Maputo.</p></div>
+<footer class="bar"><div class="lw"><button class="dot" id="about" aria-label="About João" aria-describedby="bio"></button><p>Multidisciplinary Artist, Designer and Curator from Maputo, Mozambique.</p></div><div class="cw"><button class="cta" id="cta" aria-expanded="false" aria-controls="menu">Get in touch</button><nav class="menu" id="menu" aria-label="Contact"><a id="cWa" target="_blank" rel="noopener"><i>1</i><span>Text me on WhatsApp<small></small></span></a><a id="cMail"><i>2</i><span>Drop me an e-mail<small></small></span></a><a id="cIg" target="_blank" rel="noopener"><i>3</i><span>Check out my Instagram<small></small></span></a></nav></div></footer>
+<img id="peek" alt="">
+
+<script>
+{
+/* ------------------------------------------------------------------
+   Content comes live from https://ojoaoroxo.tumblr.com — post there and
+   the site updates. Edit titles / years / categories for any post here,
+   keyed by its Tumblr post id.
+------------------------------------------------------------------- */
+try { document.documentElement.dataset.theme = localStorage.getItem('jr-theme') || 'dark'; } catch(e) { document.documentElement.dataset.theme = 'dark'; }
+const BLOG = 'ojoaoroxo';
+/* projects not on Tumblr yet — solid red placeholder until real images are added */
+const RED = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><rect width="100%" height="100%" fill="#e3150f"/></svg>');
+const EXTRA = ['x-mff-2027','x-therapy-fest','x-maputo-underground','x-nextage-music','x-videomapping'].map(id => ({ id, 'regular-body': `<img src="${RED}" data-orig-width="4" data-orig-height="5">` }));
+const META = {
+  'x-mff-2027':{t:'MFF 2027 Artificial Realities',y:'2027',c:'Festival',r:['curator']},
+  'x-therapy-fest':{t:'Therapy Fest',y:'',c:'Festival',r:['curator']},
+  'x-maputo-underground':{t:'Maputo Underground',y:'',c:'Events',r:['curator']},
+  'x-nextage-music':{t:'Nextage Music',y:'',c:'Music',r:['designer']},
+  'x-videomapping':{t:'Videomapping (Various Works)',y:'',c:'Videomapping',r:['artist']},
+  '767747480821596160':{r:['designer'],t:'Kinani Dance',y:'2023',c:'Creative direction'},
+  '767196928191627264':{r:['curator', 'artist'],t:'UPCycles',y:'2024',c:'Curation'},
+  '767129112826544128':{r:['designer'],t:'ILHA — African Ghost Valley & Nandele',y:'2023',c:'Music'},
+  '767014875684831232':{r:['designer'],t:'Underground #2',c:'Poster'},
+  '767014591575343104':{r:['artist'],t:'Digital illustration',c:'Illustration'},
+  '766956727749033984':{r:['designer'],t:'Giradiscos / Animateka',c:'Identity'},
+  '766955574494724096':{r:['curator'],t:'Desmontagem — Luís Santos',c:'Curation'},
+  '766952689201446912':{r:['designer'],t:'Nandele — Sonoplastiko',c:'Music'},
+  '766952369956290560':{r:['designer'],t:'Printed publication',c:'Editorial'},
+  '766946613803581440':{r:['designer'],t:'Street posters',c:'Poster'},
+  '766945504650199040':{r:['designer'],t:'Os Informais — Remember the Future',c:'Animation'},
+  '766944920553603072':{r:['artist'],t:'SOLS/SOLOS/SOILS',y:'',c:'Art'},
+  '766943923931365376':{r:['designer'],t:'Maputo — Ethnography of a Divided City',c:'Editorial'},
+  '766943552161890304':{r:['designer'],t:'The Sound of Masks',c:'Poster'},
+  '766942177740898304':{r:['curator'],t:'Corpos Hiperligados — MFF',c:'Performance'},
+  '766940104799502336':{r:['designer'],t:'Nandele — 1994',c:'Music'},
+  '766937021346349056':{r:['designer'],t:'Final Fantasy (EP)',c:'Music'},
+  '766936968665972736':{r:['designer'],t:'Imag(in)ari',c:'Music'},
+  '766936020156547072':{r:['designer'],t:'Paisagens Interiores / Interior Landscapes',c:'Editorial'},
+  '766935587977674753':{r:['designer'],t:'Os Informais',c:'Poster'},
+  '766935361121337344':{r:['artist'],t:'Dance visuals',c:'Motion'},
+  '766932895294259200':{r:['designer'],t:'Nhinguitimo — Licínio Azevedo',c:'Film'},
+  '766932324738908160':{r:['curator'],t:'Estados Emergentes',y:'2022',c:'Curation'},
+  '766931282480529408':{r:['artist'],t:'Hanging banners',c:'Installation'},
+  '766930943031279616':{r:['designer'],t:'The Colonel’s Stray Dogs',y:'2021',c:'Film'},
+  '766930711427088384':{r:['designer'],t:'No Simple Way Home',y:'2022',c:'Film'},
+  '766928980182024192':{r:['designer'],t:'Paths to Peace',y:'2011',c:'Film'},
+  '766927630682456064':{r:['designer'],t:'Cultural Communication — Pro Helvetia',y:'2017',c:'Editorial'},
+  '766927444608483328':{r:['designer'],t:'Tempo Real Time',y:'2013',c:'Exhibition'},
+  '766926552854364160':{r:['artist', 'designer'],t:'Nandele : FF',y:'2020',c:'Music'},
+  '766957864019443712':{r:['designer'],t:'Viscous Catharsis',y:'2022',c:'Typography'},
+  '766958169702465536':{r:['designer'],t:'Outros / Others — Douglas Condzo',y:'2022',c:'Art direction'}
+};
+const COLS = 2;          /* mosaic columns */
+const SPEED = 22;        /* px per second the mosaic rises */
+
+/* edits made with ✎, built into the site */
+const BAKED = {"766958169702465536": {"t": "Outros / Others by Douglas Condzo", "y": "2022", "c": "Art direction", "r": ["curator", "designer"], "d": "OUTROS / OTHERS 2022 – Douglas Condzo®"}, "766931282480529408": {"t": "The Hands That Feed You", "y": "", "c": "Installation", "r": ["artist"], "d": ""}, "766935361121337344": {"t": "Kinani Dance 2013", "y": "", "c": "Motion", "r": ["artist"], "d": ""}, "767196928191627264": {"t": "Mo(nu)mentos at UPCycles", "y": "2024", "c": "Curation", "r": ["artist", "curator"], "d": "2024. Curatorial and Artistic intervention at UPCycles, an audiovisual creative residency that proposes the use of audiovisual archives through multidisciplinary artistic work. Promoted by Associação dos Amigos do Museu do Cinema em Moçambiquem the project is supported by Fundação Calouste Gulbenkian. In collaboration with the artists Phayra Baloi and Ângela Ferreira. Special Thanks to Diana Manhiça."}, "767129112826544128": {"t": "ILHA by African Ghost Valley & Nandele", "y": "2023", "c": "Music", "r": ["designer"], "d": "2023. Visual Concept and Designs for ILHA, a long distance sound relationship between African Ghost Valley (CA) and Nandele (MZ), with their latest EP, Mwedy, for Ransom Note Records."}, "767014875684831232": {"t": "Maputo Underground", "y": "", "c": "Poster", "r": ["designer"], "d": ""}, "767014591575343104": {"t": "Therapy Fest", "y": "", "c": "Work", "r": ["artist", "curator", "designer"], "d": ""}, "766956727749033984": {"t": "Giradiscos at Animateka", "y": "", "c": "Identity", "r": ["artist", "curator", "designer"], "d": ""}, "766955574494724096": {"t": "Desmontagem by Luís Santos", "y": "", "c": "Curation", "r": ["curator"], "d": ""}, "766952689201446912": {"t": "Sonoplastiko by Nandele", "y": "", "c": "Music", "r": ["designer"], "d": ""}, "766952369956290560": {"t": "Unlikely Configurations", "y": "", "c": "Editorial", "r": ["designer"], "d": ""}, "766946613803581440": {"t": "Fumbatha Khangeza", "y": "", "c": "Poster", "r": ["artist", "curator", "designer"], "d": ""}, "766945504650199040": {"t": "Remember the Future", "y": "", "c": "Animation", "r": ["designer"], "d": ""}, "766944920553603072": {"t": "Sols Solos Soils", "y": "", "c": "Art", "r": ["artist"], "d": "SOLS/SOLOS/SOILS is an exploration of process-based practices and healing through community craft making, taking its premises from Turning Grounds (2022), a self-initiated and site-specific residency which mutated into a transcontinental and intergenerational collective sculpture.\n\nThrough the preservation of local savoir-faire and its cultural heritage as a tool of empowerment, the creative processes look at the dichotomy between long time-based organic craft practices versus high speed production and industrial waste, with an interest in the idea of performing productivity and labour in a time of collective healing.\n\nTurning Grounds uses artistic methodology and a process-driven practice to research the sustainability of materials and their potentialities, to be re-used, mutated or left behind, by sharing an interest in initiating interactions and connections through collective moments in community-based contexts of makeshift resilience.\n\nA collaboration between (all the names of the clay participants), Aurélien Lepetit, João Roxo, Tim McKulka, Anyieth D’Awol (if she feels comfortable to be named).\n\nWith the kind support of Libumba, Whinzo, Anima Creative Studio and Sauna Nieuwezijds Amsterdam"}, "766943923931365376": {"t": "Maputo: Ethnography of a Divided City", "y": "", "c": "Editorial", "r": ["designer"], "d": ""}, "766943552161890304": {"t": "The Sound of Masks", "y": "", "c": "Poster", "r": ["designer"], "d": ""}, "766942177740898304": {"t": "MFF24: Corpos Híperligados", "y": "", "c": "Performance", "r": ["curator"], "d": ""}, "x-mff-2027": {"t": "MFF27: Artificial Realities", "y": "2027", "c": "Festival", "r": ["curator"], "d": ""}, "766940104799502336": {"t": "1994 by Nandele", "y": "", "c": "Music", "r": ["designer"], "d": ""}, "766937021346349056": {"t": "Final Fantasy (EP) by Nandele", "y": "", "c": "Music", "r": ["designer"], "d": ""}, "766936968665972736": {"t": "Muave: Imaginary", "y": "", "c": "Music", "r": ["designer"], "d": ""}, "766932895294259200": {"t": "Nhinguitimo by Licínio Azevedo", "y": "", "c": "Film", "r": ["designer"], "d": "Poster and Typography for Nhinguitimo, a film by Licínio Azevedo"}, "766927630682456064": {"t": "Cultural Communication for Pro Helvetia", "y": "2017", "c": "Editorial", "r": ["designer"], "d": "CULTURAL COMMUNICATION\n\nPrinted Matter Design for the Swiss Arts Council Annual Programme.\n\n2017 PROHELVETIA Johannesburg"}, "766926552854364160": {"t": "Nandele : FF for Boiler Room Fourthree", "y": "2020", "c": "Music", "r": ["artist", "designer"], "d": "Nandele : FF - 4:3\n\nNandele : FF — Music Video — 4’\n\nDirected by João Roxo\n\nAs a centre of gravity to Maputo’s burgeoning alternative music scene, Nandele Maguni has been a prolific innovator and collaborator, and a challenge to any preconceptions of what is expected from a Mozambican artist in 2020.\n\nBorn into a musical household - his father was the first black director of Mozambique’s national radio - Nandele has been involved in many of Maputo’s recent progressive musical projects, as a drummer, rapper, club promoter, beat maker, and al round polymath.\n\nFusing industrial and dystopian sound palettes with fragments of traditional instrumentation and mythology, the FF EP showcases a future-facing vision which is tapped into the rich, and often turbulent cultural history of the lusophone diaspora. Chugging EBM-esque rhythms collide with tough Hip Hop beats, dark ambience is met with cascading synth melodies, all tied together with a coherence and minimalism found in the most confident of creatives."}, "766957864019443712": {"t": "Unconscious Catharsis by Michel Onésio", "y": "2022", "c": "Typography", "r": ["designer"], "d": ""}, "767747480821596160": {"t": "Kinani Dance 2023", "y": "2023", "c": "Creative direction", "r": ["designer"], "d": "2023. Creative Direction and Visual Design for Kinani Dance, the number one Contemporary Dance festival in Mozambique. In collaboration with Lourino Zandamela."}};
+let EDITS = {}; try { EDITS = JSON.parse(localStorage.getItem('jr-edits') || '{}'); } catch(e) {}
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P = [];
+
+/* --- load Tumblr (JSONP-style legacy API, works from any host) --- */
+function page(start){
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = `https://${BLOG}.tumblr.com/api/read/json?num=50&start=${start}&_=${Date.now()}`;
+    s.onload = () => { const d = window.tumblr_api_read; s.remove(); res(d); };
+    s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+async function load(){
+  let all = [], start = 0, total = 1;
+  while (start < total){ const d = await page(start); total = +d['posts-total']; all = all.concat(d.posts); start += 50; if(!d.posts.length) break; }
+  return all;
+}
+function parse(p){
+  const html = (p['regular-body']||'') + (p['photo-caption']||'') + (p['video-caption']||'');
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const imgs = [...doc.querySelectorAll('img')].map(i => {
+    const set = (i.getAttribute('srcset')||'').split(',').map(x => x.trim().split(/\s+/)).filter(x => x[0]).map(x => [x[0], parseInt(x[1])||0]).sort((a,b)=>a[1]-b[1]);
+    const sm = set.find(x => x[1] >= 540) || set[set.length-1];
+    const lg = set[set.length-1];
+    return { s: sm ? sm[0] : i.src, l: lg ? lg[0] : i.src, w: +i.dataset.origWidth || 4, h: +i.dataset.origHeight || 3 };
+  });
+  (p.photos||[]).forEach(ph => imgs.push({ s: ph['photo-url-500'], l: ph['photo-url-1280'], w: +ph.width||4, h: +ph.height||3 }));
+  if (!imgs.length && p['photo-url-500']) imgs.push({ s:p['photo-url-500'], l:p['photo-url-1280'], w:+p.width||4, h:+p.height||3 });
+  const vids = [...doc.querySelectorAll('iframe')].map(f => (f.getAttribute('src')||'').match(/youtube\.com\/embed\/([\w-]+)/)).filter(Boolean).map(m => m[1]);
+  doc.querySelectorAll('figure,iframe').forEach(n => n.remove());
+  const paras = [...doc.querySelectorAll('p,h1,h2,h3,blockquote,li')].map(n => n.textContent.trim()).filter(Boolean);
+  const m = Object.assign({}, META[p.id] || {}, BAKED[p.id] || {}, EDITS[p.id] || {});
+  if (m.d != null) paras.splice(0, paras.length, ...String(m.d).split(/\n+/).map(x => x.trim()).filter(Boolean));
+  const first = paras[0] || '';
+  const yr = ('y' in m) ? m.y : (first.match(/\b(19|20)\d{2}\b/)||[''])[0];
+  const title = m.t || p['regular-title'] || first.split(/[.,—–:]/).map(x=>x.trim()).filter(x=>x.length>2 && !/^\d{4}$/.test(x))[0]?.slice(0,60) || 'Untitled';
+  return { id:p.id, title, year:yr, cat:m.c||'Work', roles:m.r||['designer'], raw:p, tags:p.tags||[], paras, imgs, vids, url:p['url-with-slug']||p.url };
+}
+
+/* --- mosaic: columns rising bottom → top, looping seamlessly --- */
+function mosaic(){
+  const tiles = [];
+  P.forEach((p,pi) => p.imgs.forEach((im,ii) => tiles.push({p:pi, i:ii, im})));
+  /* interleave projects so neighbours differ */
+  const byP = P.map((_,pi) => tiles.filter(t => t.p===pi));
+  const mixed = []; let k = 0, left = tiles.length;
+  while (left){ for (const arr of byP){ if (arr[k]) { mixed.push(arr[k]); left--; } } k++; }
+  const cols = Array.from({length:COLS}, () => ({h:0, items:[]}));
+  mixed.forEach(t => { const c = cols.reduce((a,b) => a.h <= b.h ? a : b); c.items.push(t); c.h += t.im.h / t.im.w; });
+  const m = $('#mosaic');
+  m.style.setProperty('--cols', COLS);
+  m.innerHTML = cols.map((c,ci) => {
+    const html = c.items.map(t => `<a class="tile" data-p="${t.p}" data-i="${t.i}" href="#p-${P[t.p].id}" style="aspect-ratio:${t.im.w}/${t.im.h}"><img loading="lazy" decoding="async" src="${esc(t.im.s)}" alt="${esc(P[t.p].title)}"><i class="tags">${P[t.p].roles.map(r => `<b data-r="${r}">${r}</b>`).join('')}</i><span>${esc(P[t.p].title)}</span></a>`).join('');
+    return `<div class="col"><div class="track" data-c="${ci}">${html}${html.replace(/loading="lazy"/g,'loading="lazy" aria-hidden="true"')}</div></div>`;
+  }).join('');
+  m.querySelectorAll('img').forEach(i => { const ok = () => i.classList.add('ok'); i.complete && i.naturalWidth ? ok() : i.addEventListener('load', ok); });
+  /* each column drifts upward on its own; trackpad / mouse wheel / touch scroll each column */
+  const gap = parseFloat(getComputedStyle(m).getPropertyValue('--gap')) || 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = [...m.querySelectorAll('.track')].map((el, ci) => ({ el, col: el.parentNode, y: ci * 173, half: 0, v: SPEED * (1 + ((ci % 3) - 1) * 0.18), hold: false, touch: null }));
+  const measure = () => T.forEach(t => { t.half = (t.el.scrollHeight + gap) / 2; });
+  measure(); new ResizeObserver(measure).observe(m);
+  T.forEach(t => {
+    t.col.addEventListener('mouseenter', () => { t.hold = true; });
+    t.col.addEventListener('mouseleave', () => { t.hold = false; });
+    t.col.addEventListener('wheel', e => { e.preventDefault(); t.y += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1); }, { passive: false });
+    t.col.addEventListener('touchstart', e => { t.touch = e.touches[0].clientY; t.moved = 0; }, { passive: true });
+    t.col.addEventListener('touchmove', e => { const y = e.touches[0].clientY; t.y += t.touch - y; t.moved += Math.abs(t.touch - y); t.touch = y; if (t.moved > 6) e.preventDefault(); }, { passive: false });
+    t.col.addEventListener('touchend', () => { t.touch = null; });
+  });
+  cancelAnimationFrame(window.mosaicDrift || 0);
+  let last = performance.now();
+  const tick = now => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const t of T){
+      if (!t.hold && t.touch === null && !still) t.y += t.v * dt;
+      if (t.half) t.y = ((t.y % t.half) + t.half) % t.half;
+      t.el.style.transform = `translate3d(0,${-t.y}px,0)`;
+    }
+    window.mosaicDrift = requestAnimationFrame(tick);
+  };
+  window.mosaicDrift = requestAnimationFrame(tick);
+}
+
+/* --- index --- */
+let cat = 'All', view = 'list', role = 'All';
+const band = { x: 0, w: 1, hold: false, dragged: false };
+const tg = p => `<i class="tags in">${p.roles.map(r => `<b data-r="${r}">${r}</b>`).join('')}</i>`;
+function renderIndex(){
+  const q = $('#q').value.trim().toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const hay = p => [p.title, p.year, p.cat, p.roles.join(' '), p.tags.join(' '), p.paras.join(' ')].join(' ').toLowerCase();
+  const list = P.filter(p => (cat==='All' || p.cat===cat) && (role==='All' || p.roles.includes(role)) && terms.every(t => hay(p).includes(t)));
+  const hl = s => { let o = esc(s); terms.forEach(t => { o = o.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','gi'), '<mark>$1</mark>'); }); return o; };
+  $('#count').textContent = `${list.length} of ${P.length} projects`;
+  $('#rows').className = view === 'cards' ? 'cards' : 'rows';
+  if (view === 'cards'){ $('#rows').innerHTML = list.length ? list.map(p => `<div class="card" data-id="${p.id}" tabindex="0" role="link"><div class="ci"><img loading="lazy" src="${esc(p.imgs[0]?.s||'')}" alt=""></div><div class="ct">${hl(p.title)}</div><div class="ctg">${tg(p)}</div><div class="cm"><span>${esc(p.cat)}</span><span>${esc(p.year||'')}</span></div></div>`).join('') : `<div class="empty">Nothing matches “${esc(q)}”.</div>`; return; }
+  $('#rows').innerHTML = list.length ? list.map(p => {
+    const desc = p.paras.join(' ').slice(0,160);
+    return `<div class="row" data-id="${p.id}" tabindex="0" role="link">
+      <img class="th" loading="lazy" src="${esc(p.imgs[0]?.s||'')}" alt="">
+      <div><div class="t">${hl(p.title)}${tg(p)}</div>${desc?`<div class="d">${hl(desc)}</div>`:''}</div>
+      <div class="y">${esc(p.year||"")}</div><button class="ed" data-edit="${p.id}" aria-label="Edit project" title="Edit">✎</button>
+    </div>`; }).join('') : `<div class="empty">Nothing matches “${esc(q)}”.</div>`;
+}
+function filters(){
+  const cats = [...new Set(P.map(p => p.cat))].sort();
+  $('#roles').innerHTML = `<button aria-pressed="${role==='All' && cat==='All'}" data-all="1">All<small>${P.length}</small></button>` + ['artist','curator','designer'].map(r => `<button aria-pressed="${r===role}" data-r="${r}">${r}<small>${P.filter(p => p.roles.includes(r)).length}</small></button>`).join('');
+  const set = `<div class="band-set">${cats.map(c => `<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}<small>${P.filter(p => p.cat === c).length}</small></button>`).join('')}</div>`;
+  const tr = $('#bandTrack'); tr.innerHTML = set;
+  const w = tr.firstElementChild.offsetWidth;
+  band.w = w || 1;
+  tr.innerHTML = set.repeat(w ? Math.ceil(innerWidth * 2 / w) + 1 : 2);
+}
+
+/* --- project view --- */
+function project(id){
+  const i = P.findIndex(p => p.id === id); if (i < 0) return;
+  const p = P[i], prev = P[(i-1+P.length)%P.length], next = P[(i+1)%P.length];
+  $('#pbody').innerHTML = `
+    <div class="p-top">
+      <div><h1>${esc(p.title)}</h1><div class="p-meta">${[p.cat,p.year].filter(Boolean).map(esc).join(' · ')} · ${p.imgs.length} images</div>
+      <button class="p-ed" data-edit="${p.id}">✎ Edit</button>
+      ${p.vids.length?`<div class="vids">${p.vids.map((v,k)=>`<a href="https://www.youtube.com/watch?v=${esc(v)}" target="_blank" rel="noopener">▶ Watch video${p.vids.length>1?' '+(k+1):''}</a>`).join('')}</div>`:''}</div>
+      <div class="p-text">${p.paras.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+    </div>
+    <div class="p-imgs">${p.imgs.map(im=>`<img loading="lazy" src="${esc(im.l)}" alt="${esc(p.title)}" style="aspect-ratio:${im.w}/${im.h}" class="${im.w/im.h>1.25?'wide':''}">`).join('')}</div>
+    <div class="p-nav"><button data-go="${prev.id}">← ${esc(prev.title)}</button><button data-go="${next.id}">${esc(next.title)} →</button></div>`;
+  $('#project').scrollTop = 0;
+}
+
+/* --- routing on #index / #p-<id> --- */
+let cur = location.hash.slice(1);
+function go(h){ cur = h; try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch(e){} route(); }
+function route(){
+  const h = cur;
+  const isP = h.startsWith('p-'), isI = h === 'index';
+  $('#index').classList.toggle('open', isI);
+  $('#project').classList.toggle('open', isP);
+  $('#close').classList.toggle('on', isP);
+  $('#nIndex').setAttribute('aria-current', isI);
+  $('#nWork').setAttribute('aria-current', !isI);
+  if (isP) project(h.slice(2));
+  if (isI) { filters(); renderIndex(); }
+}
+let lastList = '';
+$('#nWork').onclick = () => go('');
+$('#nIndex').onclick = () => go('index');
+{ const root = document.documentElement, b = $('#nTheme');
+  const label = () => { b.setAttribute('aria-checked', root.dataset.theme === 'dark'); };
+  b.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('jr-theme', root.dataset.theme); } catch(e) {} label(); };
+  label(); }
+$('#home').onclick = e => { e.preventDefault(); $('#nWork').onclick(); };
+$('#close').onclick = () => go(lastList || '');
+addEventListener('hashchange', () => { cur = location.hash.slice(1); route(); });
+$('#mosaic').addEventListener('click', e => { const a = e.target.closest('.tile'); if (a){ e.preventDefault(); lastList = ''; go(a.getAttribute('href').slice(1)); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#project').classList.contains('open')) $('#close').onclick(); });
+$('#q').addEventListener('input', renderIndex);
+const pick = e => { const b = e.target.closest('button'); if (!b || band.dragged) return;
+  if (b.dataset.all) { role = 'All'; cat = 'All'; }
+  else if (b.dataset.r) role = role === b.dataset.r ? 'All' : b.dataset.r;
+  else if (b.dataset.c) cat = cat === b.dataset.c ? 'All' : b.dataset.c;
+  filters(); renderIndex(); };
+$('#band').addEventListener('click', pick); $('#roles').addEventListener('click', pick);
+{ /* category band: scroll / swipe moves it, loops forever */
+  const el = $('#band'); let tx = null, last = performance.now();
+  el.addEventListener('mouseenter', () => { band.hold = true; });
+  el.addEventListener('mouseleave', () => { band.hold = false; });
+  el.addEventListener('wheel', e => { e.preventDefault(); band.x += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; }, { passive: false });
+  el.addEventListener('touchstart', e => { tx = e.touches[0].clientX; band.dragged = false; }, { passive: true });
+  el.addEventListener('touchmove', e => { const x = e.touches[0].clientX; if (Math.abs(tx - x) > 2) band.dragged = true; band.x += tx - x; tx = x; }, { passive: true });
+  el.addEventListener('touchend', () => { tx = null; setTimeout(() => { band.dragged = false; }, 50); });
+  const tick = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if ($('#index').classList.contains('open')) {
+      band.x = ((band.x % band.w) + band.w) % band.w;
+      $('#bandTrack').style.transform = `translate3d(${-band.x}px,0,0)`;
+    }
+    requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+$('#about').addEventListener('click', e => { e.stopPropagation(); document.body.classList.toggle('bio'); });
+addEventListener('click', e => { if (!e.target.closest('#about')) document.body.classList.remove('bio'); });
+/* contact bar — fill these in */
+const CONTACT = { whatsapp: '+258840206082', email: 'ojoaoroxo@gmail.com', instagram: 'ojoaoroxo' };   /* whatsapp: full number with country code */
+{
+  const set = (id, href, sub) => { const a = $(id); if (href) { a.href = href; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); } a.querySelector('small').textContent = sub; };
+  const wa = CONTACT.whatsapp.replace(/\D/g, ''), ig = CONTACT.instagram.replace(/^@/, '');
+  set('#cWa', wa && `https://wa.me/${wa}`, wa ? '+' + wa : 'Number not added yet');
+  set('#cMail', CONTACT.email && `mailto:${CONTACT.email}`, CONTACT.email || 'Address not added yet');
+  set('#cIg', ig && `https://instagram.com/${ig}`, ig ? '@' + ig : 'Handle not added yet');
+  const open = v => { $('#menu').classList.toggle('open', v); $('#cta').setAttribute('aria-expanded', v); };
+  $('#cta').onclick = e => { e.stopPropagation(); open(!$('#menu').classList.contains('open')); };
+  addEventListener('click', e => { if (!e.target.closest('.cw')) open(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+}
+/* intro: random full-screen slideshow on arrival / refresh.
+   5s per image with a crossfade; click right half = next, left half = previous; Work / Index enter the site */
+let introEnd = null, introFlip = null;
+function intro(){
+  if (cur || introEnd) return;
+  let el = $('#intro');
+  if (!el) { el = document.createElement('div'); el.id = 'intro'; el.setAttribute('aria-hidden', 'true'); document.body.insertBefore(el, $('#mosaic')); }
+  el.innerHTML = ''; el.classList.remove('out');
+  const btn = document.createElement('button'); btn.className = 'vp'; btn.innerHTML = '<span></span><b>View project</b>'; el.appendChild(btn);
+  btn.onclick = e => { e.stopPropagation(); const id = btn.dataset.id; if (!id) return; introEnd(); lastList = ''; go('p-' + id); };
+  const pool = P.flatMap(p => p.imgs.map(im => ({ l: im.l, id: p.id, title: p.title }))).filter(im => !String(im.l).startsWith('data:'));
+  if (!pool.length) { el.remove(); return; }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const cache = {}, n = pool.length;
+  const pic = k => cache[k] || (cache[k] = Object.assign(new Image(), { alt: '', src: pool[k].l }));
+  let k = -1, t = null, token = 0;
+  const flip = d => {
+    clearTimeout(t); k = (k + d + n) % n; const my = ++token, im = pic(k);
+    pic((k + 1) % n); pic((k - 1 + n) % n);
+    (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => {
+      if (my !== token || !introEnd) return;
+      const prev = el.querySelector('img.on');
+      im.classList.remove('on'); el.appendChild(im); void im.offsetWidth; im.classList.add('on');
+      if (prev && prev !== im) setTimeout(() => { if (el.lastElementChild !== prev) prev.classList.remove('on'); }, 950);
+      [...el.querySelectorAll('img')].slice(0, -3).forEach(x => x.remove());
+      btn.dataset.id = pool[k].id; btn.querySelector('span').textContent = pool[k].title; btn.classList.add('on');
+      t = setTimeout(() => flip(1), 5000);
+    });
+  };
+  introEnd = () => { clearTimeout(t); token++; introEnd = introFlip = null; el.classList.add('out'); setTimeout(() => el.remove(), 900); };
+  introFlip = flip;
+  el.onclick = e => flip(e.clientX > innerWidth / 2 ? 1 : -1);
+  el.onmousemove = e => { el.style.cursor = e.clientX > innerWidth / 2 ? 'e-resize' : 'w-resize'; };
+  flip(1);
+}
+addEventListener('keydown', e => { if (!introFlip) return; if (e.key === 'ArrowRight') introFlip(1); if (e.key === 'ArrowLeft') introFlip(-1); });
+$('#nWork').addEventListener('click', () => introEnd?.());
+$('#nIndex').addEventListener('click', () => introEnd?.());
+$('#home').addEventListener('click', () => setTimeout(intro, 0));   /* the name replays the intro */
+/* edit a project's basic info */
+let editing = null;
+const saveEdits = () => { try { localStorage.setItem('jr-edits', JSON.stringify(EDITS)); } catch(e) {} };
+function openEdit(id){
+  const p = P.find(x => x.id === id); if (!p) return; editing = id;
+  $('#edT').value = p.title; $('#edY').value = p.year || ''; $('#edC').value = p.cat; $('#edD').value = p.paras.join('\n\n');
+  $('#edCats').innerHTML = [...new Set(P.map(x => x.cat))].sort().map(c => `<option value="${esc(c)}">`).join('');
+  $('#edForm').querySelectorAll('fieldset input').forEach(i => { i.checked = p.roles.includes(i.value); });
+  $('#edit').classList.add('open'); $('#edT').focus();
+}
+const closeEdit = () => { $('#edit').classList.remove('open'); editing = null; };
+const refresh = () => { filters(); renderIndex(); mosaic(); if (cur.startsWith('p-')) project(cur.slice(2)); };
+$('#edForm').addEventListener('submit', e => { e.preventDefault(); const p = P.find(x => x.id === editing); if (!p) return;
+  const r = [...$('#edForm').querySelectorAll('fieldset input:checked')].map(i => i.value);
+  const ed = { t: $('#edT').value.trim() || p.title, y: $('#edY').value.trim(), c: $('#edC').value.trim() || 'Work', r: r.length ? r : ['designer'], d: $('#edD').value.trim() };
+  EDITS[editing] = ed; saveEdits();
+  Object.assign(p, { title: ed.t, year: ed.y, cat: ed.c, roles: ed.r, paras: ed.d.split(/\n+/).map(x => x.trim()).filter(Boolean) });
+  closeEdit(); refresh(); });
+$('#edReset').onclick = () => { const i = P.findIndex(x => x.id === editing); if (i < 0) return; delete EDITS[editing]; saveEdits(); P[i] = parse(P[i].raw); closeEdit(); refresh(); };
+$('#edX').onclick = closeEdit; $('#edCancel').onclick = closeEdit;
+$('#edit').addEventListener('click', e => { if (e.target.id === 'edit') closeEdit(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && editing) closeEdit(); });
+$('#view').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; view = b.dataset.v; $('#view').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderIndex(); });
+$('#rows').addEventListener('click', e => { const ed = e.target.closest('[data-edit]'); if (ed){ openEdit(ed.dataset.edit); return; } const r = e.target.closest('[data-id]'); if (r){ lastList='index'; go('p-' + r.dataset.id); } });
+$('#rows').addEventListener('keydown', e => { if (e.key==='Enter'){ const r = e.target.closest('[data-id]'); if (r){ lastList='index'; go('p-' + r.dataset.id); } } });
+$('#pbody').addEventListener('click', e => { const ed = e.target.closest('[data-edit]'); if (ed){ openEdit(ed.dataset.edit); return; } const b = e.target.closest('[data-go]'); if (b) go('p-' + b.dataset.go); });
+
+
+
+load().then(posts => {
+  P = [...EXTRA, ...posts].map(parse).filter(p => p.imgs.length || p.paras.length);
+  $('#loading').remove();
+  mosaic(); filters(); route(); intro();
+}).catch(err => { console.error(err); const l = $('#loading'); if (l) l.textContent = 'Couldn’t reach Tumblr — please reload.'; });
+}
+</script>
+</body>
+</html>
