@@ -81,15 +81,16 @@ header .nav button.sw[aria-checked=true]::after{transform:translateX(16px)}
 body:has(.dot:hover) #bio,body:has(.dot:focus-visible) #bio,body.bio #bio{opacity:1}
 .bar .cw{position:relative;flex:none;pointer-events:auto;background:var(--bg);border-radius:999px;padding:4px}
 .bar .cta{background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 11px;white-space:nowrap}
-.menu{position:absolute;right:0;bottom:calc(100% + 10px);background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:6px;display:none;gap:2px;width:max-content;min-width:270px}
-.menu.open{display:grid}
-.menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;cursor:pointer}
-.menu a:hover,.menu a:focus-visible{background:var(--soft)}
-.menu a span{display:grid;line-height:1.3}
+.menu{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:max-content;visibility:hidden;pointer-events:none}
+.menu.open{visibility:visible;pointer-events:auto}
+.menu a{display:inline-flex;align-items:baseline;gap:8px;background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;white-space:nowrap;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,background .15s,color .15s}
+.menu.open a{opacity:1;transform:none}
+.menu.open a:nth-child(2){transition-delay:.04s}.menu.open a:nth-child(1){transition-delay:.08s}
+.menu a:hover,.menu a:focus-visible{background:var(--ink);color:var(--bg)}
+.menu a span{display:inline-flex;align-items:baseline;gap:8px}
 .menu small{color:var(--mute);font-size:12px;font-weight:400}
-.menu i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:13px;flex:none}
+.menu a:hover small{color:inherit;opacity:.7}
 .menu a[aria-disabled=true]{cursor:default}
-.menu a[aria-disabled=true] i{background:var(--line)}
 .tags{position:absolute;z-index:3;top:8px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity .2s;font-style:normal}
 .tile:hover .tags{opacity:1}
 .tags b,.roles button[data-r]{text-transform:capitalize}
@@ -234,7 +235,7 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
 <p class="note">Saved in this browser for now. Your edits get built into the site files when we publish.</p>
 </form></div>
 <div id="bio" role="tooltip"><p>Designer and visual strategist, João is co-founder and creative director of Anima Creative Studio, the first Mozambican collective focused on communication for the arts, culture and social development at large. A graduate of the University of Aveiro, he recently completed his master’s in the Design department of the Sandberg Instituut in Amsterdam. His graduation project, The Hands That Feeds You, reflects on certain global dynamics of dependency, with a particular focus on the North–South axis. His work seeks to explore new, sustainable educational models in and around design practice, grounded in creative self-sufficiency. He currently lives and works in Maputo.</p></div>
-<footer class="bar"><div class="lw"><button class="dot" id="about" aria-label="About João" aria-describedby="bio"></button><p>Multidisciplinary Artist, Designer and Curator from Maputo, Mozambique.</p></div><div class="cw"><button class="cta" id="cta" aria-expanded="false" aria-controls="menu">Get in touch</button><nav class="menu" id="menu" aria-label="Contact"><a id="cWa" target="_blank" rel="noopener"><i>1</i><span>Text me on WhatsApp<small></small></span></a><a id="cMail"><i>2</i><span>Drop me an e-mail<small></small></span></a><a id="cIg" target="_blank" rel="noopener"><i>3</i><span>Check out my Instagram<small></small></span></a></nav></div></footer>
+<footer class="bar"><div class="lw"><button class="dot" id="about" aria-label="About João" aria-describedby="bio"></button><p>Multidisciplinary Artist, Designer and Curator from Maputo, Mozambique.</p></div><div class="cw"><button class="cta" id="cta" aria-expanded="false" aria-controls="menu">Get in touch</button><nav class="menu" id="menu" aria-label="Contact"><a id="cWa" target="_blank" rel="noopener"><span>Text me on WhatsApp<small></small></span></a><a id="cMail"><span>Drop me an e-mail<small></small></span></a><a id="cIg" target="_blank" rel="noopener"><span>Check out my Instagram<small></small></span></a></nav></div></footer>
 <img id="peek" alt="">
 
 <script>
